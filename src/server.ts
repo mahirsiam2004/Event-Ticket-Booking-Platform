@@ -15,4 +15,6 @@ app.listen(config.port,()=>{
         process.exit(1)
     }
 }
-main()
+if (!process.env.VERCEL) {
+    main();
+}

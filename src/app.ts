@@ -1,5 +1,6 @@
 import cors from "cors";
-import express, { type Application, type Request, type Response } from "express";
+import express, { type Application, type NextFunction, type Request, type Response } from "express";
+import { initDB } from "./db";
 import { globalErrorHandler } from "./middleware/error.middleware";
 import authRouter from "./modules/auth/auth.route";
 import bookingRouter from "./modules/booking/booking.route";
@@ -10,6 +11,11 @@ const app: Application = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+    await initDB();
+    next();
+});
 
 app.get("/", (_req: Request, res: Response) => {
     res.status(200).json({
